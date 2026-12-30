@@ -11,10 +11,10 @@ It also checks the payoff: a logistic-regression classifier trained on the
 learned 16-number codes should classify digits well -- evidence the codes
 captured the useful structure.
 
-The MNIST/convolutional/denoising/VAE variants the brief lists need
+The MNIST/convolutional/denoising/VAE variants need
 TensorFlow/Keras; GUIDE.md sketches those. This file is the from-scratch core.
 
-Run:  python deep-learning/autoencoder_from_scratch.py
+Run:  python autoencoder_from_scratch.py
 """
 
 from __future__ import annotations

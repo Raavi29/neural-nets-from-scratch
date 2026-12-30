@@ -1,11 +1,11 @@
 # Deep Learning — study guide
 
-> **Read this first.** The Deep Learning briefs say in bold that submitting
-> AI-generated or copied code is **prohibited** and gets rejected. Nothing here
-> was submitted for you. Use these files to *understand* the maths and shape of
-> each model, then **write your own** version for any submission. The two
-> from-scratch files below are the best way to actually learn what a framework
-> hides.
+The longer study notes for this project. Commands run from the top folder of the repo.
+
+
+> These files are for studying the maths and shape of each model, not for handing
+> in. The course does not accept AI-written or copied code, so an assignment needs
+> your own version.
 
 ## What's built and tested (pure NumPy, no TensorFlow)
 
@@ -15,10 +15,10 @@
 | `autoencoder_from_scratch.py` | 5 — Autoencoders (core) | Dense autoencoder, 64→16 compression, hand-written backprop through 4 layers | recon MSE 0.18→0.018; 16-dim codes classify digits at 0.92 |
 
 ```
-pip install -r deep-learning/requirements.txt
-python deep-learning/ann_from_scratch.py
-python deep-learning/autoencoder_from_scratch.py
-pytest deep-learning/tests      # 3 tests, all pass
+pip install -r requirements.txt
+python ann_from_scratch.py
+python autoencoder_from_scratch.py
+pytest tests      # 3 tests, all pass
 ```
 
 ## The one thing to understand: backpropagation
@@ -34,7 +34,7 @@ pytest deep-learning/tests      # 3 tests, all pass
 Once that clicks, every framework (`loss.backward()` in PyTorch, autograd in
 Keras) is just doing these three steps for you, automatically.
 
-## The experiments the brief asks for (assignment 1, Part 4)
+## Experiments to try (assignment 1, Part 4)
 - **Learning rate:** 0.01 is too slow for sigmoid here (~0.87). 0.1 clears the
   >0.90 target; 0.5 reaches ~0.96. Too high and it would diverge — try it.
 - **Activation:** swap `sigmoid` for `tanh` or ReLU in the hidden layers; ReLU

@@ -9,13 +9,13 @@ framework normally hides:
   forward propagation  ->  cross-entropy loss  ->  backpropagation (chain rule)
   ->  gradient-descent update.
 
-Architecture (as the brief asks): 4 -> 8 (sigmoid) -> 6 (sigmoid) -> 3 (softmax).
+Architecture: 4 -> 8 (sigmoid) -> 6 (sigmoid) -> 3 (softmax).
 
 NOTE ON SUBMISSION: the course forbids submitting AI-written code. Use this to
 UNDERSTAND the maths, then write your own version for any submission. Nothing was
 submitted on your behalf.
 
-Run:  python deep-learning/ann_from_scratch.py
+Run:  python ann_from_scratch.py
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ def one_hot(y, n_classes):
 
 
 def train(epochs=1500, batch_size=16, lr=0.1, seed=42):
-    # The brief's starting point is lr=0.01, but sigmoid layers learn slowly
+    # The usual starting point is lr=0.01, but sigmoid layers learn slowly
     # there (~0.87 test acc). A higher lr=0.1 clears the >0.90 target; lr=0.5
     # reaches ~0.96. Comparing these is exactly the experiment Part 4 asks for.
     X, y = load_iris(return_X_y=True)
@@ -134,7 +134,7 @@ def main() -> None:
         print(f"{epoch:5d} | {loss:.4f} |  {val_acc:.3f}")
     print(f"\nFinal test accuracy: {test_acc:.3f}  (target > 0.90)")
 
-    # Compare with sklearn's MLP, as the brief asks.
+    # Compare with sklearn's MLP.
     from sklearn.datasets import load_iris as _li
     from sklearn.model_selection import train_test_split as _tts
     from sklearn.neural_network import MLPClassifier

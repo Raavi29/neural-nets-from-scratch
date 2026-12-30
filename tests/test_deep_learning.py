@@ -9,7 +9,7 @@ import autoencoder_from_scratch   # noqa: E402
 
 def test_ann_reaches_target_accuracy():
     _, test_acc, history = ann_from_scratch.train(seed=42)
-    assert test_acc > 0.90                 # the brief's target
+    assert test_acc > 0.90                 # the target
     # loss should fall over training
     first_loss = history[0][1]
     last_loss = history[-1][1]
